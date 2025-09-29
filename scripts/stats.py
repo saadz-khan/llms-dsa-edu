@@ -9,9 +9,9 @@ Inputs:
       * summary_by_difficulty_model
 
 Outputs:
-  - icse_seet_full_pairwise.csv
-  - icse_seet_pass_rates.csv
-  - icse_seet_stats_summary.csv
+  - stats_pairwise.csv
+  - stats_pass_rates.csv
+  - stats_summary.csv
 
 Methods:
   - Wilson 95% CIs for pass rates (MI >= 70 and CC_max <= 10)
@@ -111,7 +111,7 @@ def main(xlsx_path: str, out_dir: str = "."):
         add_pass_rows(summary[summary["Difficulty"] == d], d)
 
     pass_df = pd.DataFrame(pass_rows)
-    Path(out_dir, "icse_seet_pass_rates.csv").write_text(pass_df.to_csv(index=False))
+    Path(out_dir, "stats_pass_rates.csv").write_text(pass_df.to_csv(index=False))
 
     # Pairwise per difficulty
     pair_rows = []
@@ -189,13 +189,13 @@ def main(xlsx_path: str, out_dir: str = "."):
         pair_df.loc[mask, "CC_p_adj"] = bh_adjust(cc_ps, alpha=ALPHA)[0]
         pair_df.loc[mask, "McNemar_p_adj"] = bh_adjust(mc_ps, alpha=ALPHA)[0]
 
-    Path(out_dir, "icse_seet_full_pairwise.csv").write_text(pair_df.to_csv(index=False))
+    Path(out_dir, "stats_pairwise.csv").write_text(pair_df.to_csv(index=False))
 
     # Spearman (artifact level)
     metrics_clean = xl.parse("metrics").dropna(subset=["MI","CC_max"])
     rho, p = stats.spearmanr(metrics_clean["MI"], metrics_clean["CC_max"])
     corr = pd.DataFrame([{"Spearman_rho_MI_vs_CCmax": rho, "p_value": p}])
-    Path(out_dir, "icse_seet_spearman.csv").write_text(corr.to_csv(index=False))
+    Path(out_dir, "stats_spearman.csv").write_text(corr.to_csv(index=False))
 
     # Tiny summary (Hard only, selected pairs)
     tiny_rows = []
@@ -215,7 +215,7 @@ def main(xlsx_path: str, out_dir: str = "."):
                           "Wilcoxon p_adj": round(r["CC_p_adj"], 4),
                           "Cliff’s δ": round(r["CC_Cliffs_delta"], 2)})
     tiny = pd.DataFrame(tiny_rows)
-    Path(out_dir, "icse_seet_stats_summary.csv").write_text(tiny.to_csv(index=False))
+    Path(out_dir, "stats_summary.csv").write_text(tiny.to_csv(index=False))
 
 if __name__ == "__main__":
     import argparse
