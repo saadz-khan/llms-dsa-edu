@@ -1,4 +1,4 @@
-# ICSE-SEET Maintainability Stats
+# Maintainability Stats
 
 This repo-ready script reproduces the analysis for maintainability metrics from `cc_mi_metrics_latest.xlsx`.
 
@@ -17,10 +17,10 @@ python3 analysis_icse_seet.py --xlsx cc_mi_metrics_latest.xlsx --out outdir
 ```
 
 Outputs:
-- `icse_seet_full_pairwise.csv` — Wilcoxon, bootstrap CIs, Cliff’s δ, McNemar, BH p_adj per difficulty & pair
-- `icse_seet_pass_rates.csv` — per-model pass rates with Wilson 95% CIs (overall and by difficulty)
-- `icse_seet_stats_summary.csv` — the tiny table for quick inclusion
-- `icse_seet_spearman.csv` — Spearman ρ and p-value
+- `stats_full_pairwise_test.csv` — Wilcoxon, bootstrap CIs, Cliff’s δ, McNemar, BH p_adj per difficulty & pair
+- `stats_pass_rates.csv` — per-model pass rates with Wilson 95% CIs (overall and by difficulty)
+- `stats_summary.csv` — the tiny table for quick inclusion
+- `stats_spearman.csv` — Spearman ρ and p-value
 
 ## Statistical details
 
