@@ -1,4 +1,8 @@
-# Zenodo Package: Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education
+# Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education
+
+Replication package for the ICSE-SEET 2026 paper.
+
+**Paper:** [doi.org/10.1145/3786580.3786972](https://doi.org/10.1145/3786580.3786972) · **Archived package:** [doi.org/10.5281/zenodo.17229516](https://doi.org/10.5281/zenodo.17229516)
 
 A reproducible research package studying how large language models (LLMs) perform on LeetCode’s **Top Interview 150** and **Weekly Contests**, with paired grading, code metrics, and statistical analysis. It also includes an **Instructor’s Playbook** for integrating LLMs as reasoning partners in a modern DSA curriculum.
 
@@ -164,9 +168,24 @@ This will (re)create:
 
 ## License
 
-* **Code**: MIT (or your chosen OSI license)
-* **Data & PDFs**: CC BY 4.0
-  Specify exact licenses here to clarify reuse of scripts vs. data vs. documents.
+* **Code** (`scripts/`, `problems/`): MIT, see [`LICENSE`](LICENSE).
+* **Data, PDFs and the playbook**: CC BY 4.0, as on the [Zenodo record](https://doi.org/10.5281/zenodo.17229516).
+
+---
+
+## Citation
+
+```bibtex
+@inproceedings{Khan_2026,
+  title     = {Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education},
+  author    = {Khan, Saad Zafar and Leal, Desiree and Valen{\c{c}}a, Lucas and Abdellatif, Ahmad and Wang, Mea and Krishnamurthy, Diwakar and Santos, Ronnie de Souza},
+  booktitle = {Proceedings of the IEEE/ACM 48th International Conference on Software Engineering: Software Engineering Education and Training (ICSE-SEET '26)},
+  publisher = {ACM},
+  year      = {2026},
+  pages     = {162--173},
+  doi       = {10.1145/3786580.3786972}
+}
+```
 
 ---
 
